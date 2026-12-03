@@ -1,0 +1,41 @@
+# Clock and Reset
+set_property -dict { PACKAGE_PIN P10 IOSTANDARD LVCMOS33 } [get_ports { clk }]
+create_clock -period 10.000 -name sys_clk [get_ports { clk }]
+set_property -dict { PACKAGE_PIN F4 IOSTANDARD LVCMOS33 } [get_ports { rst_n }]
+
+# Vehicle Sensor Switches (SW2, SW3)
+set_property -dict { PACKAGE_PIN G5 IOSTANDARD LVCMOS33 } [get_ports { vehicle_a }]
+set_property -dict { PACKAGE_PIN H4 IOSTANDARD LVCMOS33 } [get_ports { vehicle_b }]
+
+# Discrete Traffic Light LEDs (LED1 to LED6)
+set_property -dict { PACKAGE_PIN F5 IOSTANDARD LVCMOS33 } [get_ports { road_a_red }]
+set_property -dict { PACKAGE_PIN G4 IOSTANDARD LVCMOS33 } [get_ports { road_a_yellow }]
+set_property -dict { PACKAGE_PIN H3 IOSTANDARD LVCMOS33 } [get_ports { road_a_green }]
+set_property -dict { PACKAGE_PIN J5 IOSTANDARD LVCMOS33 } [get_ports { road_b_red }]
+set_property -dict { PACKAGE_PIN J4 IOSTANDARD LVCMOS33 } [get_ports { road_b_yellow }]
+set_property -dict { PACKAGE_PIN K5 IOSTANDARD LVCMOS33 } [get_ports { road_b_green }]
+
+# RGB LED 1 (Road A - Red/Blue Swapped)
+set_property -dict { PACKAGE_PIN E3 IOSTANDARD LVCMOS33 } [get_ports { rgb_a[2] }] ;# Red
+set_property -dict { PACKAGE_PIN D5 IOSTANDARD LVCMOS33 } [get_ports { rgb_a[1] }] ;# Green
+set_property -dict { PACKAGE_PIN E6 IOSTANDARD LVCMOS33 } [get_ports { rgb_a[0] }] ;# Blue
+
+# RGB LED 2 (Road B - Red/Blue Swapped)
+set_property -dict { PACKAGE_PIN C6 IOSTANDARD LVCMOS33 } [get_ports { rgb_b[2] }] ;# Red
+set_property -dict { PACKAGE_PIN C7 IOSTANDARD LVCMOS33 } [get_ports { rgb_b[1] }] ;# Green
+set_property -dict { PACKAGE_PIN D6 IOSTANDARD LVCMOS33 } [get_ports { rgb_b[0] }] ;# Blue
+
+# 7-Segment Display Segments (Active-Low)
+set_property -dict { PACKAGE_PIN M2 IOSTANDARD LVCMOS33 } [get_ports { seg[6] }]
+set_property -dict { PACKAGE_PIN M1 IOSTANDARD LVCMOS33 } [get_ports { seg[5] }]
+set_property -dict { PACKAGE_PIN L2 IOSTANDARD LVCMOS33 } [get_ports { seg[4] }]
+set_property -dict { PACKAGE_PIN K1 IOSTANDARD LVCMOS33 } [get_ports { seg[3] }]
+set_property -dict { PACKAGE_PIN J1 IOSTANDARD LVCMOS33 } [get_ports { seg[2] }]
+set_property -dict { PACKAGE_PIN H2 IOSTANDARD LVCMOS33 } [get_ports { seg[1] }]
+set_property -dict { PACKAGE_PIN H1 IOSTANDARD LVCMOS33 } [get_ports { seg[0] }]
+
+# 7-Segment Digit Anodes (Active-Low)
+set_property -dict { PACKAGE_PIN N1 IOSTANDARD LVCMOS33 } [get_ports { an[0] }]
+set_property -dict { PACKAGE_PIN N2 IOSTANDARD LVCMOS33 } [get_ports { an[1] }]
+set_property -dict { PACKAGE_PIN T3 IOSTANDARD LVCMOS33 } [get_ports { an[2] }]
+set_property -dict { PACKAGE_PIN T4 IOSTANDARD LVCMOS33 } [get_ports { an[3] }]
